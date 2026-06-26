@@ -1,6 +1,6 @@
 import { includesAny } from "./utils.js";
 
-export const detectSafetyRisk = (text) => {
+export const detectSafetyRisk = (text = "") => {
   const credentialKeywords = [
     "otp",
     "pin",
@@ -8,11 +8,19 @@ export const detectSafetyRisk = (text) => {
     "passcode",
     "verification code",
     "security code",
-    "à¦“à¦Ÿà¦¿à¦ªà¦¿",
-    "à¦ªà¦¿à¦¨",
-    "à¦ªà¦¾à¦¸à¦“à¦¯à¦¼à¦¾à¦°à§à¦¡",
-    "à¦ªà¦¾à¦¸à¦“à§Ÿà¦¾à¦°à§à¦¡",
-    "à¦­à§‡à¦°à¦¿à¦«à¦¿à¦•à§‡à¦¶à¦¨ à¦•à§‹à¦¡"
+    "one time password",
+    "share otp",
+    "share pin",
+    "ওটিপি",
+    "পিন",
+    "পাসওয়ার্ড",
+    "পাসওয়ার্ড",
+    "ভেরিফিকেশন কোড",
+    "সিকিউরিটি কোড",
+    "ওটিপি চেয়েছে",
+    "ওটিপি চেয়েছে",
+    "পিন চেয়েছে",
+    "পিন চেয়েছে"
   ];
 
   const scamKeywords = [
@@ -22,19 +30,31 @@ export const detectSafetyRisk = (text) => {
     "fake",
     "unknown number",
     "account block",
+    "account blocked",
     "blocked",
     "link",
     "click",
     "caller",
     "called me",
-    "à¦­à§à¦¯à¦¼à¦¾",
-    "à¦­à§à§Ÿà¦¾",
-    "à¦ªà§à¦°à¦¤à¦¾à¦°à¦•",
-    "à¦¸à§à¦•à§à¦¯à¦¾à¦®",
-    "à¦²à¦¿à¦‚à¦•",
-    "à¦•à§à¦²à¦¿à¦•",
-    "à¦…à§à¦¯à¦¾à¦•à¦¾à¦‰à¦¨à§à¦Ÿ à¦¬à¦¨à§à¦§",
-    "à¦à¦•à¦¾à¦‰à¦¨à§à¦Ÿ à¦¬à¦¨à§à¦§"
+    "someone called",
+    "account will be blocked",
+    "ভুয়া",
+    "ভুয়া",
+    "প্রতারক",
+    "প্রতারণা",
+    "স্ক্যাম",
+    "ফিশিং",
+    "লিংক",
+    "লিঙ্ক",
+    "ক্লিক",
+    "অ্যাকাউন্ট বন্ধ",
+    "একাউন্ট বন্ধ",
+    "অজানা নম্বর",
+    "ফোন করেছে",
+    "কল করেছে",
+    "বিকাশ থেকে বলছে",
+    "অ্যাকাউন্ট ব্লক",
+    "একাউন্ট ব্লক"
   ];
 
   const hasCredentialRisk = includesAny(text, credentialKeywords);

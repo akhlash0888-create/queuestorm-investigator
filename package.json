@@ -1,14 +1,20 @@
 {
   "name": "queuestorm-investigator",
   "version": "1.0.0",
-  "description": "",
+  "description": "QueueStorm Investigator API for Codex Community Hackathon preliminary round",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "echo \"No tests configured\" && exit 0"
+    "test": "node tests/sample.test.js"
   },
-  "keywords": [],
+  "keywords": [
+    "hackathon",
+    "api",
+    "supportops",
+    "fintech",
+    "queuestorm"
+  ],
   "author": "",
   "license": "ISC",
   "type": "module",
